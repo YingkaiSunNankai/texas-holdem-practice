@@ -281,8 +281,9 @@ git push origin v1.0.0
 1. 安装 Python 3.11 与依赖；
 2. 运行 pytest；
 3. 用 spec 打包 onefile exe；
-4. 启动 exe 执行 `--smoke-test` 自检；
-5. 通过 `softprops/action-gh-release` 把 `dist/德州练习.exe` 发布到 GitHub Releases。
+4. 复制为 ASCII 文件名 `dist/TexasPractice.exe`（GitHub 会把中文资产名回退成 `default.exe`，所以 Release 使用 ASCII 名）；
+5. 启动 `TexasPractice.exe` 执行 `--smoke-test` 自检；
+6. 通过 `softprops/action-gh-release` 把 `dist/TexasPractice.exe` 发布到 GitHub Releases。
 
 发布前请确认仓库 **Settings → Actions → General → Workflow permissions** 允许读写（工作流已声明 `contents: write`）。
 
@@ -309,8 +310,8 @@ PyInstaller 的单文件 exe 会把 Python 运行时和依赖打包进一个自�
 这是 PyInstaller 打包程序的常见误报，不代表程序包含恶意代码。处理建议：
 
 1. **从源码构建**：这是最可靠的方式。按本文档安装依赖后运行 `.\build.ps1`，本机生成的 exe 通常不会被拦截。
-2. **核对哈希**：Release 页面或构建日志中会给出 SHA256；下载后可执行
-   `Get-FileHash .\德州练习.exe -Algorithm SHA256` 对比。
+2. **核对哈希**：Release 页面或构建日志中会给出 SHA256；下载 Release 资产 `TexasPractice.exe` 后可执行
+   `Get-FileHash .\TexasPractice.exe -Algorithm SHA256` 对比。
 3. **SmartScreen**：点击“更多信息”→“仍要运行”；确认来源可信后再继续。
 4. **提交误报**：把 exe 提交给 Microsoft Defender / 杀软厂商做误报分析。
 5. **代码签名**：正式分发可购买代码签名证书，对 exe 签名，能显著减少 SmartScreen 提示。
