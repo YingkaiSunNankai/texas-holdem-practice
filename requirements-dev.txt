@@ -1,0 +1,10 @@
+-r requirements.txt
+
+# 测试
+pytest>=7.4,<9
+
+# 打包
+pyinstaller>=6.0,<7
+
+# 仅用于 tools/make_icon.py 重新生成图标；运行游戏和打包 exe 不需要
+pillow>=9.5
